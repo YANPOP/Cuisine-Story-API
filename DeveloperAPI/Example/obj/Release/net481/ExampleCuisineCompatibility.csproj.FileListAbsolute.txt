@@ -1,0 +1,9 @@
+D:\y1156\Documents\RimWorld\RimDream-Cuisine\DeveloperAPI\Example\bin\Release\net481\ExampleCuisineCompatibility.dll
+D:\y1156\Documents\RimWorld\RimDream-Cuisine\DeveloperAPI\Example\bin\Release\net481\ExampleCuisineCompatibility.pdb
+D:\y1156\Documents\RimWorld\RimDream-Cuisine\DeveloperAPI\Example\obj\Release\net481\ExampleCuisineCompatibility.csproj.AssemblyReference.cache
+D:\y1156\Documents\RimWorld\RimDream-Cuisine\DeveloperAPI\Example\obj\Release\net481\ExampleCuisineCompatibility.GeneratedMSBuildEditorConfig.editorconfig
+D:\y1156\Documents\RimWorld\RimDream-Cuisine\DeveloperAPI\Example\obj\Release\net481\ExampleCuisineCompatibility.AssemblyInfoInputs.cache
+D:\y1156\Documents\RimWorld\RimDream-Cuisine\DeveloperAPI\Example\obj\Release\net481\ExampleCuisineCompatibility.AssemblyInfo.cs
+D:\y1156\Documents\RimWorld\RimDream-Cuisine\DeveloperAPI\Example\obj\Release\net481\ExampleCuisineCompatibility.csproj.CoreCompileInputs.cache
+D:\y1156\Documents\RimWorld\RimDream-Cuisine\DeveloperAPI\Example\obj\Release\net481\ExampleCuisineCompatibility.dll
+D:\y1156\Documents\RimWorld\RimDream-Cuisine\DeveloperAPI\Example\obj\Release\net481\ExampleCuisineCompatibility.pdb

@@ -1,0 +1,100 @@
+# Cuisine Story 开发者 API 1.0
+
+`CuisineStory.API.dll` 是 Cuisine Story 的稳定契约程序集。第三方模组应引用该 DLL，而不是直接访问 `CuisineProgress`、`CuisineDishRecord`、`Bill_Cuisine`、动态 `RecipeDef` 或 RecipeKey 生成逻辑。
+
+## 引用
+
+```xml
+<Reference Include="CuisineStory.API">
+  <HintPath>路径\Cuisine Story\Assemblies\CuisineStory.API.dll</HintPath>
+  <Private>false</Private>
+</Reference>
+```
+
+硬依赖模组在 `About.xml` 声明 `rimdream.rimcuisine`。可选兼容应把引用 API 的代码放入独立兼容 DLL，并通过 `LoadFolders.xml` 的 `IfModActive="rimdream.rimcuisine"` 条件加载。
+
+## 稳定性约定
+
+- API 版本：`CuisineStoryApi.ApiVersion`。
+- 功能查询：`CuisineStoryApi.HasCapability(...)`。
+- `CuisineDishSnapshot` 与食材快照只读；不要保存对象引用。
+- 跨存档数据保存 `DishId`。`RecipeKey` 仅用于兼容旧系统和当前运行期匹配。
+- 注册时必须使用稳定、唯一的 `ownerId`，推荐使用模组 packageId。
+- 同一个 ownerId 对同类提供器再次注册会替换旧注册。
+- API 不提供逐 tick 回调。食用、制作、解锁等事件均为离散触发。
+- 提供器异常会被核心隔离，同一错误只记录一次，避免刷日志。
+
+## 料理查询
+
+```csharp
+if (CuisineStoryApi.TryGetDish(food, out CuisineDishSnapshot dish))
+{
+    Log.Message($"{dish.Label}: {dish.Stars} stars, nutrition {dish.Nutrition}");
+}
+```
+
+快照包含稳定 ID、RecipeKey、名称、描述、贴图、厨具、烹饪方式、星级、八维、营养、分量、价格、保质期、主辅料、经典料理标记、婴儿可食以及奖励/惩罚。
+
+## 食材注册
+
+简单食材优先使用 `CuisineIngredientExtension` XML。整类食材、动态种族肉或按属性生成的食材使用：
+
+- `ICuisineIngredientClassifier`
+- `ICuisineIngredientProfileProvider`
+
+注册只应在 Def 加载完成后进行。注册会清理对应分类或八维缓存；正常游戏过程中查询直接读取缓存。
+
+严格分类优先级为：代码 API 注册、XML 扩展、原版分类、专属兼容、结构推断、关键词兜底。
+
+## 制作接口
+
+```csharp
+var request = new CuisineProductionRequest
+{
+    DishId = dish.DishId,
+    ServingSize = CuisineServingSize.Medium,
+    BatchCount = 1,
+    OrderId = "your-mod:order-42"
+};
+CuisineStoryApi.Service.TryAddBill(table, request, out Bill bill, out string reason);
+```
+
+核心负责动态 RecipeDef、通用星级产物、规格、分餐、x1/x4 与订单标记。第三方不要自行构造 `Bill_Cuisine`。
+
+## 食用与需求
+
+- `ICuisineConsumptionEffectProvider`：食用后施加效果。
+- `ICuisineNeedSatisfactionProvider`：满足外部需求。
+- `ICuisineDietaryRule`：在原版 `WillEat` 判定后拒绝不适合的料理。
+
+这些提供器只在实际进食或选食时调用，不产生地图周期扫描。
+
+## 命名规则
+
+实现 `ICuisineDishNamingRule`，声明稳定 ID 和优先级。规则接收严格分类后的原料快照、厨具、烹饪方式和当前语言。
+
+命名规则应同时处理中文与英文；英文菜名应使用自然的菜品结构，避免逐词直译。不要直接替换核心命名器或修改 RecipeKey。
+
+## 贴图提供器
+
+`ICuisineTextureProvider` 返回贴图路径、严格标签、优先级与权重。候选贴图的所有标签必须与料理的厨具、烹饪方式、菜品形式或材料语义匹配，才会进入抽取池。
+
+贴图提供器不应在调用时扫描文件夹；请在模组初始化时准备候选表。
+
+## 事件
+
+- `DishProduced`
+- `DishFailed`
+- `DishConsumed`
+- `DishUnlocked`
+- `DishUpgraded`
+- `DishCustomized`
+- `MenuChanged`
+
+事件参数为只读快照。不要在事件中执行地图全量扫描。
+
+完整示例见 `DeveloperAPI/Example`。Repast House 是 API 的首个实际参考使用者。
+
+## 旧接口
+
+`CuisineRestaurantApi` 与 `CuisineRestaurantMenuApi` 暂时保留为兼容层。新模组不应继续依赖它们；后续内部架构调整只承诺维持 `CuisineStory.API.dll` 的兼容性。

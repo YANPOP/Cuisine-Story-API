@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="YourIngredientParent">
+    <defName>Example_RareSpice</defName>
+    <modExtensions>
+      <li Class="RimDreamCuisine.CuisineIngredientExtension">
+        <role>Supplement</role>
+        <displayName>rare spice</displayName>
+        <portion>0.25</portion>
+        <!-- 健康、心灵、美味、香气、魅力、分量、价值、难度；按一份记录。 -->
+        <profile><li>0.2</li><li>0.8</li><li>0.7</li><li>0.5</li><li>0.2</li><li>0.25</li><li>0.5</li><li>0.3</li></profile>
+      </li>
+    </modExtensions>
+  </ThingDef>
+</Defs>
