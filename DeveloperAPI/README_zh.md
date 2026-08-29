@@ -1,4 +1,8 @@
-# Cuisine Story 开发者 API 1.0
+# Cuisine Story 开发者 API 1.1
+
+注册调用可以早于 Cuisine Story 核心初始化，API 会暂存并在服务就绪后回放。命名规则和贴图提供器按 `ownerId + provider.Id` 区分，因此同一模组可以注册多个规则。运行时请把暴露的 `ThingDef` 视为只读对象。
+
+餐厅或生产扩展可以使用 `GetProductionYield` 查询规格与批量模式对应的实际产物数，并使用 `IsCuisineWorkTable` 判断料理工作台，不需要引用内部 `Bill_Cuisine` 或建筑分类器。
 
 `CuisineStory.API.dll` 是 Cuisine Story 的稳定契约程序集。第三方模组应引用该 DLL，而不是直接访问 `CuisineProgress`、`CuisineDishRecord`、`Bill_Cuisine`、动态 `RecipeDef` 或 RecipeKey 生成逻辑。
 

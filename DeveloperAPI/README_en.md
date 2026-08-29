@@ -1,4 +1,8 @@
-# Cuisine Story Developer API 1.0
+# Cuisine Story Developer API 1.1
+
+Registration calls may run before the Cuisine Story core service is initialized; the API queues and replays them when the service becomes available. Naming and texture providers are keyed by `ownerId + provider.Id`, so one mod may register multiple providers. Treat exposed `ThingDef` references as read-only.
+
+Restaurant and production integrations can use `GetProductionYield` for the actual yield of a serving size and batch mode, and `IsCuisineWorkTable` to identify Cuisine Story worktables without referencing internal bill or building classes.
 
 `CuisineStory.API.dll` is the stable contract assembly for Cuisine Story. Third-party mods should reference it instead of accessing `CuisineProgress`, `CuisineDishRecord`, `Bill_Cuisine`, dynamic `RecipeDef` instances, or RecipeKey generation.
 
