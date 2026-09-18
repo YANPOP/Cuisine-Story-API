@@ -1,8 +1,18 @@
-# Cuisine Story 开发者 API 1.1
+# Cuisine Story 开发者 API 2.2
+
+烹饪设备只需要 XML 声明时，请阅读 [`COOKWARE_XML_zh.md`](COOKWARE_XML_zh.md)。配方角色、厨具、批量家族与接管边界请阅读 [`RECIPE_XML_zh.md`](RECIPE_XML_zh.md)。这两套接口均不需要 C# 适配器。
 
 注册调用可以早于 Cuisine Story 核心初始化，API 会暂存并在服务就绪后回放。命名规则和贴图提供器按 `ownerId + provider.Id` 区分，因此同一模组可以注册多个规则。运行时请把暴露的 `ThingDef` 视为只读对象。
 
 餐厅或生产扩展可以使用 `GetProductionYield` 查询规格与批量模式对应的实际产物数，并使用 `IsCuisineWorkTable` 判断料理工作台，不需要引用内部 `Bill_Cuisine` 或建筑分类器。
+
+2.0 增加契约感知的供应摘要、料理实例快照、餐厅订单标记和菜单 UI 桥。餐厅类模组现在只需引用 `CuisineStory.API.dll`，不应再引用料理核心程序集。
+
+2.1 增加 `CuisineDishSnapshot.AttachedMealEnabled` 与 `SetAttachedMealEnabled`。搭配定义与启用状态彼此独立，因此临时禁用不会丢失玩家选择。
+
+2.2 增加可选的 `ICuisineFacilityAffinityService`。生产调度模组可按菜品厨具与烹饪方式查询工作台适配分数，让烧烤优先进入烤架、烘烤优先进入烤炉，并继续以负载均衡作为兜底。
+
+`CuisineDimension` 和 `CuisineDishSnapshot.GetDimension` 提供稳定的八维访问。种族、派系和文化模组可通过 `ICuisineConsumerPreferenceProvider` 修改食客八维期望、权重、食材标签倾向、价格敏感度和消费能力；提供器只在食客画像建立时调用，不应启动持续扫描或修改 Pawn/Def。
 
 `CuisineStory.API.dll` 是 Cuisine Story 的稳定契约程序集。第三方模组应引用该 DLL，而不是直接访问 `CuisineProgress`、`CuisineDishRecord`、`Bill_Cuisine`、动态 `RecipeDef` 或 RecipeKey 生成逻辑。
 
@@ -64,6 +74,32 @@ CuisineStoryApi.Service.TryAddBill(table, request, out Bill bill, out string rea
 ```
 
 核心负责动态 RecipeDef、通用星级产物、规格、分餐、x1/x4 与订单标记。第三方不要自行构造 `Bill_Cuisine`。
+
+### 设施适配评分
+
+```csharp
+float affinity = CuisineStoryApi.FacilityAffinityService?
+    .GetFacilityAffinity(table, dish.CookwareKey, dish.CookingMethod) ?? 0f;
+```
+
+分数越高表示设备越适合该烹饪方式，`0` 表示没有特殊偏好。该接口只返回缓存后的设施语义，不修改工作台或账单；调用方应在同分时自行处理原工作台延续与负载均衡。
+
+### 契约库存判断
+
+```csharp
+CuisineProductionAvailability availability = CuisineStoryApi.Service
+    .GetProductionAvailability(dish.DishId, map, CuisineServingSize.Medium, requestedBatches: 4);
+```
+
+该接口按锁定槽或“同级同组”弹性候选池统计库存，并在候选池交叉时执行精确分配。`CanMakeOneBatch` 用于售罄判断，`CanMakeRequestedBatches` 用于备料阈值；`Ingredients` 返回材料组名称、候选、现有数量和需求数量。不要再按 `CuisineDishSnapshot.Ingredients` 中的代表 Def 自行判断库存。
+
+### 料理实例与菜单
+
+- `TryGetMealInstance`：读取实例的 `DishId`、`RecipeKey`、份量规格、分餐数和餐厅订单 ID。
+- `SetRestaurantOrderId`：设置或清除订单标记，不需要强转 `Thing_CuisineMeal`。
+- `IsCuisineRecipe`：排除料理核心动态配方。
+- `OpenMenuManagement`：打开料理菜单管理，不需要引用核心窗口类型。
+- `ICuisineRestaurantMenuProvider`：通过 `dishId` 接收加入菜单请求并绘制可选餐厅侧栏。
 
 ## 食用与需求
 

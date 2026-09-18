@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="MyMod_ExampleBakedDish"]/modExtensions</xpath>
+    <value>
+      <li Class="RimDreamCuisine.CuisineRecipeCompatibilityExtension">
+        <role>FinishedDish</role>
+        <cookwareKey>oven</cookwareKey>
+        <allowTakeover>true</allowTakeover>
+      </li>
+    </value>
+  </Operation>
+</Patch>

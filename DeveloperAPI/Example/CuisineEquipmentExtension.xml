@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Example compatibility patch. Replace MyMod_PrecisionOven with the target
+  ThingDef. The conditional creates modExtensions when the target has none,
+  then appends one Cuisine Story equipment declaration.
+-->
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <success>Always</success>
+    <operations>
+      <li Class="PatchOperationConditional">
+        <xpath>Defs/ThingDef[defName="MyMod_PrecisionOven"]/modExtensions</xpath>
+        <nomatch Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="MyMod_PrecisionOven"]</xpath>
+          <value><modExtensions /></value>
+        </nomatch>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="MyMod_PrecisionOven"]/modExtensions</xpath>
+        <value>
+          <li Class="RimDreamCuisine.CuisineEquipmentExtension">
+            <cookwareKeys>
+              <li>oven</li>
+            </cookwareKeys>
+            <features>
+              <li>
+                <key>MyMod_PreciseTemperature</key>
+                <labelKey>MyMod_PreciseTemperature_Label</labelKey>
+                <descriptionKey>MyMod_PreciseTemperature_Description</descriptionKey>
+                <cookwareKey>oven</cookwareKey>
+                <difficultyOffset>-1</difficultyOffset>
+                <successChanceOffset>0.05</successChanceOffset>
+                <failureFireChanceMultiplier>0.5</failureFireChanceMultiplier>
+                <affinityBonus>2</affinityBonus>
+                <priority>100</priority>
+              </li>
+            </features>
+          </li>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>
