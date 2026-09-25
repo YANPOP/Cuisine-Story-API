@@ -1,5 +1,7 @@
 # Cookware and cooking-equipment XML contract
 
+See [`PACKAGE_XML_en.md`](PACKAGE_XML_en.md) for package-level content discovery. This contract declares the cookware capabilities and features of a specific building.
+
 Third-party mods can declare which Cuisine Story cookware roles a building can perform and which cooking features it provides. This contract requires no C# and no reference to `CuisineStory.API.dll`; add Cuisine Story as a hard dependency and attach the XML extension to the equipment `ThingDef`.
 
 Cuisine Story reads these declarations to build equipment links. It does not copy, remove, or rewrite third-party `ThingDef.recipes`, `RecipeDef.recipeUsers`, or existing bills. Processing recipes remain owned by their source mod. After the physical device is linked, the preparation page reads its native recipes and submits new bills to that device itself.

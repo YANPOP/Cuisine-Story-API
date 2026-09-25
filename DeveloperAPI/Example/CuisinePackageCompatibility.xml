@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <RimDreamCuisine.CuisineCompatibilityDef>
+    <defName>Example_CuisineCompatibility</defName>
+    <packageIds><li>Author.MyFoodMod</li></packageIds>
+    <capabilities>
+      <li>Ingredients</li>
+      <li>Recipes</li>
+      <li>Textures</li>
+    </capabilities>
+  </RimDreamCuisine.CuisineCompatibilityDef>
+</Defs>

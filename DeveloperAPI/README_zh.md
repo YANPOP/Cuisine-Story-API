@@ -1,4 +1,4 @@
-# Cuisine Story 开发者 API 2.2
+# Cuisine Story 开发者 API 2.3
 
 烹饪设备只需要 XML 声明时，请阅读 [`COOKWARE_XML_zh.md`](COOKWARE_XML_zh.md)。配方角色、厨具、批量家族与接管边界请阅读 [`RECIPE_XML_zh.md`](RECIPE_XML_zh.md)。这两套接口均不需要 C# 适配器。
 
@@ -7,10 +7,17 @@
 餐厅或生产扩展可以使用 `GetProductionYield` 查询规格与批量模式对应的实际产物数，并使用 `IsCuisineWorkTable` 判断料理工作台，不需要引用内部 `Bill_Cuisine` 或建筑分类器。
 
 2.0 增加契约感知的供应摘要、料理实例快照、餐厅订单标记和菜单 UI 桥。餐厅类模组现在只需引用 `CuisineStory.API.dll`，不应再引用料理核心程序集。
+2.5 增加 `GetQualityTraits(dishId)`，以位掩码返回玩家为五星五镀层菜品手动选定的维度质变。稀有质变位为 `CuisineStoryApi.QualityTraitRarity`，餐厅模块可据此调整顾客的溢价接受率。
 
 2.1 增加 `CuisineDishSnapshot.AttachedMealEnabled` 与 `SetAttachedMealEnabled`。搭配定义与启用状态彼此独立，因此临时禁用不会丢失玩家选择。
 
 2.2 增加可选的 `ICuisineFacilityAffinityService`。生产调度模组可按菜品厨具与烹饪方式查询工作台适配分数，让烧烤优先进入烤架、烘烤优先进入烤炉，并继续以负载均衡作为兜底。
+
+2.3 增加 `CuisineVanillaMealBridge`。自由选材的“任意”食材契约可以通过
+`CreateAnyTierRecipes` 一次生成简单、精致、奢侈三档料理系统配方；可选的
+`CuisineVanillaMealDiet.Vegetarian` / `Carnivore` 用于对应原版素食与肉食分支。
+桥接生成的仍是料理系统食物，不会把原版 `MealSimple`、`MealFine` 或
+`MealLavish` 直接替换到第三方工作台，因此保留八维、料理记录、餐厅和订单链路。
 
 `CuisineDimension` 和 `CuisineDishSnapshot.GetDimension` 提供稳定的八维访问。种族、派系和文化模组可通过 `ICuisineConsumerPreferenceProvider` 修改食客八维期望、权重、食材标签倾向、价格敏感度和消费能力；提供器只在食客画像建立时调用，不应启动持续扫描或修改 Pawn/Def。
 

@@ -1,5 +1,7 @@
 # 厨具与烹饪设备 XML 接口
 
+包级内容识别参见 [`PACKAGE_XML_zh.md`](PACKAGE_XML_zh.md)；本接口只声明具体建筑的厨具能力与特点。
+
 第三方模组可以在自己的 `ThingDef` 上声明该建筑能够承担哪些料理厨具，以及它提供的烹饪特点。此接口不需要编写 C#，也不需要引用 `CuisineStory.API.dll`；只需将 Cuisine Story 声明为硬依赖并添加 XML 扩展。
 
 Cuisine Story 只读取这些声明并建立设备链接。它不会复制、删除或改写第三方工作台的 `recipes`、`RecipeDef.recipeUsers` 或已有账单。设备自带的加工配方仍由原模组定义；玩家链接该实体设备后，加工备菜系统读取这些原生配方，并把新增账单提交给该设备本身。

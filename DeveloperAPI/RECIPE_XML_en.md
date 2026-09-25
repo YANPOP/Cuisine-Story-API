@@ -1,5 +1,7 @@
 # Recipe compatibility XML
 
+A package can first opt into the generic compatibility engines through [`PACKAGE_XML_en.md`](PACKAGE_XML_en.md); this extension supplies exact per-recipe overrides.
+
 Third-party mods can declare recipe semantics in `RecipeDef.modExtensions`. Explicit declarations take precedence over package lists, name tokens, and automatic inference, so no C# adapter is required.
 
 ```xml

@@ -7,6 +7,7 @@ Registration calls may run before the Cuisine Story core service is initialized;
 Restaurant and production integrations can use `GetProductionYield` for the actual yield of a serving size and batch mode, and `IsCuisineWorkTable` to identify Cuisine Story worktables without referencing internal bill or building classes.
 
 Version 2.0 adds contract-aware availability, meal-instance snapshots, restaurant order markers, and a stable menu UI bridge. Restaurant integrations now need only `CuisineStory.API.dll` and should not reference the core assembly.
+Version 2.5 adds `GetQualityTraits(dishId)`, returning the manually selected dimension-mutation mask for a five-star, five-layer dish. `CuisineStoryApi.QualityTraitRarity` identifies the rarity bit for restaurant premium-acceptance pricing.
 
 Version 2.1 adds `CuisineDishSnapshot.AttachedMealEnabled` and `SetAttachedMealEnabled`. The selected side and its enabled state are independent, so temporarily disabling it does not discard the player's choice.
 

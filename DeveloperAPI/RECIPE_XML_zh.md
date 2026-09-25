@@ -1,5 +1,7 @@
 # 配方兼容 XML 接口
 
+模组整体可先通过 [`PACKAGE_XML_zh.md`](PACKAGE_XML_zh.md) 声明包级能力；本文件的扩展用于覆盖到具体配方。
+
 第三方模组可以在 `RecipeDef.modExtensions` 中明确告诉 Cuisine Story 配方的角色。显式声明优先于包名、名称关键词和自动推断，不需要编写 C# 适配器。
 
 ```xml
